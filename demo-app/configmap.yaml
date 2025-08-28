@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-demo-config
+  labels:
+    app: nginx-demo
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>ArgoCD Demo App</title>
+        <style>
+            body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+            .container { max-width: 600px; margin: 0 auto; }
+            .success { color: #4CAF50; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="success">🚀 ArgoCD Demo Application</h1>
+            <p>This is a simple nginx application deployed via ArgoCD!</p>
+            <p><strong>Version:</strong> 2.0 🎯</p>
+            <p><strong>Deployment:</strong> nginx:1.25</p>
+            <p><strong>Replicas:</strong> 3</p>
+            <hr>
+            <p><em>If you can see this page, your GitOps workflow is working correctly!</em></p>
+        </div>
+    </body>
+    </html>
