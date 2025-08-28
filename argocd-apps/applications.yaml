@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nginx-demo-app
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: nginx-demo
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/rustamin/argocd-sample-app.git
+    targetRevision: HEAD
+    path: demo-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask-demo-app
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: flask-app
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/rustamin/argocd-sample-app.git
+    targetRevision: HEAD
+    path: flask-app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo-apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true

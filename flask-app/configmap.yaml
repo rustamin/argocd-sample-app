@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flask-app-config
+  labels:
+    app: flask-app
+data:
+  app.py: |
+    from flask import Flask
+    import os
+    
+    app = Flask(__name__)
+    
+    @app.route('/')
+    def hello():
+        return '''
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Flask App - ArgoCD</title>
+            <style>
+                body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #f0f0f0; }
+                .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+                .success { color: #2196F3; }
+                .badge { background: #4CAF50; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8em; }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1 class="success">🐍 Flask Demo Application</h1>
+                <p>This is a Python Flask application deployed via ArgoCD!</p>
+                <p><span class="badge">NEW APP</span></p>
+                <p><strong>Version:</strong> 1.0 🎯</p>
+                <p><strong>Framework:</strong> Flask (Python)</p>
+                <p><strong>Port:</strong> 5000</p>
+                <hr>
+                <p><em>Multi-app ArgoCD deployment is working! 🚀</em></p>
+            </div>
+        </body>
+        </html>
+        '''
+    
+    @app.route('/health')
+    def health():
+        return {'status': 'healthy', 'app': 'flask-demo'}
+    
+    if __name__ == '__main__':
+        app.run(host='0.0.0.0', port=5000)
